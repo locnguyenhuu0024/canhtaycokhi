@@ -2,9 +2,12 @@
 
 **Mục tiêu P2:** bản mẫu thử lắp và quay tay không tải. Ring đứng yên giữa hai nắp, Sun nhận chuyển động và cặp đĩa Carrier truyền chuyển động ra cổ trục. Ba Planet quay trên bạc trụ trơn. Hai cổ trục chạy trực tiếp trong nắp in để thử fit. Trạng thái sử dụng linh kiện và dung sai sẽ được xác nhận bằng coupon và bench test P3.
 
+[Concept khớp khuỷu hoàn chỉnh](joint-01-actuator.md) đặt bộ giảm tốc này vào cụm có động cơ, ổ đỡ, trục ra, encoder và hai tai gá.
+
 ## Tệp thiết kế
 
 - [Bản lắp SolidCraft](../../mechanical/cad/joint-01/joint-01.sc) và [STEP bản lắp](../../mechanical/cad/joint-01/joint-01.step). Giữ các tệp `.sc` trong cùng thư mục để SolidCraft đọc các chi tiết được liên kết.
+- [Bản xem 3D bung chi tiết](../../mechanical/cad/joint-01/joint-01-exploded.sc) dùng góc xem `Joint 01 · Exploded` trong SolidCraft. Nắp màu xám, Carrier màu xanh lam, Ring màu cam nâu, Sun màu vàng và Planet màu xanh lục. Bản xem gồm 9 khối của Rev A. Phần cứng rời xem trong BOM bên dưới.
 - Chỉnh CAD qua [SolidCraft MCP](printing.md#thao-tác-solidcraft-qua-mcp). [Script CLI của Rev A](../../mechanical/cad/joint-01/build.py) tái lập cấu hình và phép kiểm tra đã bàn giao. Tại gốc dự án, chạy `python mechanical/cad/joint-01/build.py`. Dùng `--out` để ghi kết quả tái lập vào thư mục riêng.
 - [Quy trình in và coupon](printing.md). STL từng chi tiết đã đặt mặt in tại $z=0$. Bản lắp lưu một tư thế tham chiếu tĩnh.
 
