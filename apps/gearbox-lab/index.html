@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planetary Gearbox Lab · RAM-R01</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script type="module" src="/lab.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="identity"><span aria-hidden="true"></span> RAM-R01 <span class="divider">/</span> Robotics &amp; Applied Mathematics</p>
+      <h1>Planetary Gearbox Lab</h1>
+      <p class="intro">Khảo sát bộ giảm tốc hành tinh với Sun đầu vào, Ring cố định và Carrier đầu ra.</p>
+    </div>
+  </header>
+  <main class="shell layout">
+    <aside class="panel parameters">
+      <h2>Cấu hình</h2>
+      <form id="configuration">
+        <fieldset id="controls" disabled>
+          <legend>Hình học</legend>
+          <div class="inputs"><label for="sun_teeth">Răng Sun<input id="sun_teeth" name="sun_teeth" type="number" min="1" max="10000" step="1" required></label>
+<label for="planet_teeth">Răng Planet<input id="planet_teeth" name="planet_teeth" type="number" min="1" max="10000" step="1" required></label>
+<label for="ring_teeth">Răng Ring<input id="ring_teeth" name="ring_teeth" type="number" min="1" max="10000" step="1" required readonly aria-describedby="ring-rule"></label>
+<label for="planet_count">Số Planet<input id="planet_count" name="planet_count" type="number" min="1" max="100" step="1" required></label>
+<label for="module_mm">Module (mm)<input id="module_mm" name="module_mm" type="number" min="0.000001" max="10000" step="any" required></label>
+<label for="pressure_angle_deg">Góc áp lực (°)<input id="pressure_angle_deg" name="pressure_angle_deg" type="number" min="0" max="90" step="any" required></label></div>
+          <label class="option"><input id="auto-ring" type="checkbox" checked> Tự tính răng Ring</label>
+          <p id="ring-rule" class="note">Răng Ring = răng Sun + 2 × răng Planet.</p>
+          <fieldset class="operating">
+            <legend>Điểm vận hành</legend>
+            <div class="inputs"><label for="input_rpm">Tốc độ vào (rpm)<input id="input_rpm" name="input_rpm" type="number" min="-1000000000" max="1000000000" step="any" required></label>
+<label for="input_torque_nm">Mômen vào (N·m)<input id="input_torque_nm" name="input_torque_nm" type="number" min="0" max="1000000000" step="any" required></label>
+<label for="efficiency">Hiệu suất mỗi tầng<input id="efficiency" name="efficiency" type="number" min="0" max="1" step="any" required></label>
+<label for="stages">Số tầng giống nhau<input id="stages" name="stages" type="number" min="1" max="12" step="1" required></label></div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" class="primary">Tính kết quả</button>
+            <button type="button" id="example">Dùng mẫu</button>
+            <button type="button" id="use-planet-count" hidden></button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="form-status" class="status" role="status">Đang tải cấu hình mẫu…</p>
+    </aside>
+    <div class="results">
+      <section class="metrics" aria-label="Kết quả chính">
+        <div><span>Tỷ số truyền tổng</span><strong id="ratio">—</strong></div>
+        <div><span>Tốc độ đầu ra</span><strong id="speed">—</strong></div>
+        <div><span>Mômen đầu ra ước tính</span><strong id="torque">—</strong></div>
+        <div><span>Hiệu suất giả định tổng</span><strong id="efficiency-result">—</strong></div>
+      </section>
+      <div class="figures">
+        <section class="panel figure">
+          <div class="figure-heading">
+            <h2>Động học tầng đầu</h2>
+            <button id="motion" type="button" disabled>Chạy</button>
+          </div>
+          <canvas id="kinematics" width="400" height="320" role="img" aria-label="Các vòng chia và hướng quay của tầng đầu. Vận tốc góc được liệt kê trong phần Tính toán."></canvas>
+          <ul class="legend"><li class="sun">Sun</li><li class="planet">Planet</li><li class="ring">Ring</li><li class="carrier">Carrier</li></ul>
+          <p id="motion-note" class="note">Dấu trên các vòng chia biểu diễn góc quay tương đối theo thời gian.</p>
+        </section>
+        <section class="panel figure">
+          <div class="figure-heading"><h2>Involute của Sun</h2></div>
+          <canvas id="involute" width="400" height="320" role="img" aria-label="Đường thân khai từ vòng cơ sở đến vòng đỉnh. Kích thước các vòng nằm trong phần Tính toán."></canvas>
+          <ul class="legend"><li class="sun">Involute</li><li class="planet">Vòng chia</li><li class="ring">Vòng cơ sở</li><li class="tip">Vòng đỉnh</li><li class="carrier">Vòng chân</li></ul>
+          <p class="note">Một đường thân khai minh họa từ vòng cơ sở đến vòng đỉnh. Biên dạng CAD cần hai mặt răng, phần chân và kiểm tra ăn khớp.</p>
+        </section>
+      </div>
+      <section class="panel details">
+        <div class="figure-heading">
+          <h2>Kiểm tra hình học</h2>
+          <button id="export" type="button" disabled>Tải JSON</button>
+        </div>
+        <ul id="diagnostics" class="diagnostics" aria-live="polite"></ul>
+      </section>
+      <section class="panel details">
+        <h2>Tính toán</h2>
+        <p>Vận tốc góc dương ngược chiều kim đồng hồ. Mômen và công suất dưới đây là độ lớn theo chiều truyền công suất từ motor tới tải.</p>
+        <ol id="steps"></ol>
+        <div class="table-wrap">
+          <table>
+            <caption>Đường kính danh nghĩa (mm)</caption>
+            <thead><tr><th scope="col">Chi tiết</th><th scope="col">Chia</th><th scope="col">Cơ sở</th><th scope="col">Đỉnh</th><th scope="col">Chân</th></tr></thead>
+            <tbody id="diameters"></tbody>
+          </table>
+        </div>
+        <p class="note">Mô hình dùng răng thẳng, chung module, không dịch chỉnh, các trục đồng tâm. Nhiều tầng là các tầng giống nhau nối tiếp.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
