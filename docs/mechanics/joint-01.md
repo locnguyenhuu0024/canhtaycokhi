@@ -5,7 +5,7 @@
 ## Tệp thiết kế
 
 - [Bản lắp SolidCraft](../../mechanical/cad/joint-01/joint-01.sc) và [STEP bản lắp](../../mechanical/cad/joint-01/joint-01.step). Giữ các tệp `.sc` trong cùng thư mục để SolidCraft đọc các chi tiết được liên kết.
-- [Script dựng lại và kiểm tra hình học](../../mechanical/cad/joint-01/build.py). Tại gốc dự án, chạy `python mechanical/cad/joint-01/build.py`. Có thể chỉ định `--cli` và `--out` nếu dùng đường dẫn khác.
+- Chỉnh CAD qua [SolidCraft MCP](printing.md#thao-tác-solidcraft-qua-mcp). [Script CLI của Rev A](../../mechanical/cad/joint-01/build.py) tái lập cấu hình và phép kiểm tra đã bàn giao. Tại gốc dự án, chạy `python mechanical/cad/joint-01/build.py`. Dùng `--out` để ghi kết quả tái lập vào thư mục riêng.
 - [Quy trình in và coupon](printing.md). STL từng chi tiết đã đặt mặt in tại $z=0$. Bản lắp lưu một tư thế tham chiếu tĩnh.
 
 | Chi tiết | Số lượng | Kích thước danh nghĩa | Tệp |

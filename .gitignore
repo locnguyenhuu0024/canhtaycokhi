@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 mechanical/cad/**/*.sc.bak
+mechanical/cad/**/.~*.sc.lock

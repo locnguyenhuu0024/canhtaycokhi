@@ -50,3 +50,7 @@ Lab mặc định liên kết Ring với số răng Sun/Planet; người dùng c
 | `file.slicers` qua SolidCraft CLI | Danh sách trống. Chưa xác nhận profile, lớp in và fit trên Creality Print hoặc thiết bị thực. |
 
 Kiểm tra giao thoa lấy mẫu rời rạc trên solid danh nghĩa. Phần cứng tháo rời có trong BOM và kích thước lắp đã ghi, chưa có mô hình solid của vít, đai ốc, bạc hoặc vòng chặn trong bản lắp. Khe hở, hành trình dọc trục, ren ăn và lực cản quay tay cần xác nhận bằng chi tiết thật. Bước P3 là in coupon cùng profile dự kiến, cập nhật kích thước nếu cần và thử lắp quay tay trước khi cân nhắc tải hoặc motor.
+
+### Quy trình CAD qua MCP
+
+Đã chuyển quy trình thao tác CAD sang SolidCraft MCP. `inspect_design` xác nhận phiên headless phản hồi. Trên desktop, SolidCraft chạy với `--control 7878`. MCP kết nối qua loopback với `--connect 127.0.0.1:7878` và `--allow-path` giới hạn vào thư mục CAD khớp 01. `doc.open` mở bản lắp trong tab `joint-01`, báo 0 lỗi. `inspect_design` xác nhận đủ 9 khối và tài liệu không có thay đổi chưa lưu. Script CLI vẫn dùng để tái lập Rev A. `python -m unittest discover -v` đạt 18/18.
