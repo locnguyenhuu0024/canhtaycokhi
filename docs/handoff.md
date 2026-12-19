@@ -84,3 +84,44 @@ Gom 13 mesh STL thành 19 chi tiết trên ba bàn, với 2, 4 và 13 chi tiết
 ### Bổ sung tay đòn vào cùng file 3MF
 
 Dùng SolidCraft MCP tạo `arm-01-print-fit.sc` và xuất bốn STL cho đế có càng, tay dưới, tay trên và cữ 16 mm. Tay dưới dùng biên dạng liền và bỏ cửa giảm khối lượng sau khi mesh có cạnh dùng chung bởi bốn tam giác. `check_stl` xác nhận cả bốn mesh cuối và mặt đáy. `inspect.interference` báo 0 giao thoa và 0 cặp bỏ qua ở tư thế lắp. `file.insert_mesh` mở lại đủ 25 chi tiết gồm các bản nhân. Creality Print 7.3 hiển thị đúng sáu bàn trong Prepare. Đã thay file 3MF ở đường dẫn cũ bằng đúng bản đã mở kiểm tra, đối chiếu hash sau khi sao chép. `python -m unittest discover -v` đạt 18/18. Bản này dành cho kiểm tra lắp và quay có đỡ. Chưa xác nhận slice, in thực tế hay tải 2 kg.
+
+### P2 · Bố trí ba trục RAM-R01 3R
+
+Mở [bản NEMA 17](../mechanical/cad/arm-3r/RAM-R01-3R-NEMA17.sc) cùng thư mục với các tệp nguồn. [Bản gọn](../mechanical/cad/arm-3r/RAM-R01-3R.sc) chỉ có cơ cấu. Hai bản dùng cùng kích thước tay. Đây là concept hình học P2 để thử tư thế. Chưa mở mô phỏng động lực học P8.
+
+- Trong SolidCraft, thay góc J1 Yaw, J2 Shoulder, J3 Elbow bằng Drive Joint. Quy tắc bàn tay phải quanh trục \(+Z\) cho đế và \(-Y\) cục bộ cho vai, khuỷu. Ở ba góc đặt bằng 0, tay trên nghiêng \(60^\circ\), cẳng tay nghiêng \(-15^\circ\) so với phương ngang. Khoảng tâm vai đến khuỷu 180 mm, khuỷu đến mặt bích 150 mm. Bích Ø62 dày 8 mm, bốn lỗ Ø4,5 trên hình vuông 32 mm. Các khớp quay đại diện đầu ra. Mỗi hộp số là một cụm cứng.
+- Gá Adapter dùng chung ba vị trí. Mặt dày 6 mm, lỗ giữa Ø23, bốn lỗ thông Ø3,5 tại \((\pm15{,}5,\pm15{,}5)\) mm so với tâm. Bắt bốn vít M3 từ phía hộp số vào motor trước khi ráp gá. Chọn chiều dài theo độ sâu ren thực. Ba trụ gá có lỗ Ø4,6 trên vòng chia Ø105,5 cách nhau 120° để bắt M4 xuyên cụm. Cần kiểm tra chỗ cho đầu vít, đai ốc và dụng cụ. Mô hình motor giả định thân 42,4 × 42,4 × 40 mm, trục Ø5 dài 24 mm theo [bản vẽ MotionKing](https://www.bastlik.cz/user/documents/upload/datasheet5/datasheet_17HS4401_EN.pdf). Đối chiếu biến thể mua thực.
+- Cần bổ sung khớp nối trục Ø5 sang Sun Ø12 (hai đầu cách nhau 3 mm), cơ cấu khóa trục đầu ra Ø16 vào tay, ổ đỡ, vít và dây. Chưa thể truyền tải với bản hiện tại.
+- Với Ring cố định, \(i=1+72/18=5\), nên \(\Delta q=\Delta\theta_m/5\). Servo định vị cần quay 2,5 vòng cho hành trình khớp 180°. Cần thay gá và đầu nối theo servo. Với 17HS4401, riêng motor khuỷu giả định 280 g khi tay trên nằm ngang tạo mô-men trọng lực tại vai có độ lớn \(0{,}280\times9{,}81\times0{,}180\approx0{,}49\,\mathrm{N\,m}\). Mô-men giữ 0,40 N·m cho giới hạn lý tưởng tĩnh 2,0 N·m sau giảm tốc. Chưa trừ tổn thất hay tính các khối lượng còn lại. Cần cân chi tiết, tính mô-men theo tốc độ, tải và hệ số dự phòng trước khi chọn motor.
+
+SolidCraft MCP đã lưu và kiểm tra lại bằng `inspect_design`. Bản gọn có 31 khối, bản có motor có 37 khối thể tích dương, STEP tương ứng có 31 và 37 solid. Đã sửa giao 2 mm giữa đáy và động cơ bằng lỗ Ø70. Chạy `joint.drive` và `inspect.interference` tại (30, −20, 25), (−35, 15, −35), (0, 0, 0) độ cho cả hai bản, mỗi lần 0 giao và 0 cặp bỏ qua. Chưa quét toàn bộ hành trình. STL toàn cụm gọn chỉ để xem, có cảnh báo góc lưới. Adapter.stl đặt đáy tại Z=0, cảnh báo giới hạn số điểm nhưng đạt góc yêu cầu, qua `check_stl` trong `joint-01/build.py`. Chạy `python -m unittest discover -v` đạt 18/18. Chưa slice, in, đo hay chạy thiết bị.
+
+### P2 · V2 TT48
+
+[Thiết kế và giả định](../mechanical/cad/arm-3r-v2-tt/README.md). SolidCraft MCP đã lưu bản riêng, dùng inspect_design xác nhận 62 khối thể tích dương, ba khớp xoay, không lỗi timeline. STEP có 62 solid. joint.drive và inspect.interference tại (0,0,0), (30,−20,25), (−35,15,−35), (0,−60,75) độ đều trả 0 giao, 0 cặp bỏ qua. Đã đưa về mốc 0. Chưa quét liên tục. check_stl từ joint-01/build.py đạt 4/4 STL mới, Saddle có cảnh báo giới hạn điểm trên ba mặt vẫn đạt góc 25°. python -m unittest discover -v đạt 18/18. Chưa slice, đo hay chạy thật. Tiếp theo đo tâm trục TT, thử hốc nối, cân cụm khuỷu và xác nhận mô-men vai.
+
+### V2 TT48 · Sơ đồ thử điện trên bàn
+
+[PDF đấu dây](mechanics/tt48-wiring.pdf) và [HTML nguồn](mechanics/tt48-wiring.html) dùng một NodeMCU, hai Pololu DRV8833 #2130 và ba TT48. Động cơ thứ tư dự phòng. Nguồn 5 V / 5 A là dự toán. Chrome headless --print-to-pdf xuất một trang, python -m unittest discover -v đạt 18/18. Chưa đấu điện hoặc kiểm tra firmware. Cần xác nhận chân module thực, dòng kẹt và nhiệt trước khi chạy tải, thêm phản hồi góc và chống rơi trước khi thử trên tay.
+
+### P2 · Khay điện V2 HS2459V
+
+[CAD, đường dây và sơ đồ tương tác](../mechanical/cad/arm-3r-v2-tt/wiring/README.md). SolidCraft MCP file.save, inspect_design và file.export_step cho 193 khối thể tích dương, không lỗi timeline và 193 MANIFOLD_SOLID_BREP. inspect.interference giữa 131 khối điện và 62 khối cơ ở tư thế 0° cho sáu tiếp xúc đầu dây với đúng ba TT48, không cặp bỏ qua. Kiểm tra riêng 30 dây ngoài USB sau chỉnh còn bảy giao ở các chân chung cùng đường điện. Đã thử năm nút lọc HTML với DOM giả lập. python -m unittest discover -v đạt 18/18. Chưa đo bo, xác minh thứ tự chân hoặc STBY, chưa kiểm thử đường dây khi tay chuyển động. Đo trước khi chốt gá và neo dây.
+
+### P2 · Flex V3 · Điện tử trên khớp
+
+[Hồ sơ và hướng dẫn](../mechanical/cad/arm-3r-v3/README.md). Bỏ khay và tấm lớn. Hai NodeMCU nằm trên đế và vai, khuỷu chỉ mang driver. Dự kiến ba DRV8833 hoặc ba A4988. HubFlex chung, đổi đĩa gá, khớp nối và driver theo motor. SolidCraft MCP file.save, inspect_design và file.export_step → Flex-TT 226 khối, Flex-N17 238 khối, mỗi tệp ba khớp xoay, không lỗi timeline. STEP có đủ số solid và không phát hiện thiếu đường dẫn .sc tương đối. inspect.interference tại mốc 0° trên 65 khối cơ mỗi bản không phát hiện giao. Giữa điện và cơ chỉ có sáu đầu dây TT hoặc ba bó dây bước chạm motor. Giữa các cụm điện với skip_within occurrence chỉ có chín điểm chạm vào đầu cắm. Không cặp bỏ qua trong các nhóm kiểm tra. python -m unittest discover -v đạt 18/18. Cần đo bo, thêm khóa giữ, kiểm tra tháo cụm thực tế, vòng dây khi chuyển động, dòng và mô-men trước khi thử tải.
+
+### Flex TT · Hai DRV8833
+
+[Flex-TT-2D.sc](../mechanical/cad/arm-3r-v3/Flex-TT-2D.sc) thay cấu hình ba driver TT, giữ nguyên bản NEMA. Kênh A bo đế chạy J1. Bo vai dùng A cho J2 và B cho J3. SolidCraft MCP inspect_design ghi nhận 205 khối kín, hai EdgeTT PCB và hai NodeMCU, không lỗi timeline. inspect.interference cho riêng hai dây mới với phần còn lại tại mốc 0° chỉ thấy bốn tiếp xúc đầu dây, hai dây không giao nhau. Cần thử hành trình dây qua vai, đo dòng và nhiệt khi chạy đồng thời. Chưa chạy thiết bị.
+
+### Flex V4 · Thu ngắn và khép vỏ
+
+[Hồ sơ V4](../mechanical/cad/arm-3r-v4/README.md). Dùng SolidCraft MCP thay Bridge và Relay bằng DirectSun liền đĩa và vỏ ghép sát, giảm thân hai tầng từ 92 xuống 52 mm. Cẳng tay dịch 20 mm dọc trục khuỷu. file.save, inspect_design, file.export_step cho 197 khối kín TT và 230 khối kín N17, STEP đủ số solid, các tham chiếu .sc đều có trong thư mục. inspect.interference ở mốc 0° không phát hiện giao trong 57 khối cơ mỗi bản. Giữa cơ và điện chỉ có đầu dây chạm motor, giữa các cụm điện chỉ chạm tại giắc và chân. joint.drive tại (0,−60,75), (−35,15,−35) rồi về (0,0,0) độ, kiểm tra giữa cụm cơ với skip_within occurrence không có giao hoặc cặp bỏ qua ngoài phạm vi loại trừ. Dây tĩnh chỉ kiểm tra ở mốc gốc. python -m unittest discover -v đạt 18/18. Tiếp theo thử lắp DirectSun và kiểm tra khe, vít, tải lệch tâm cùng đường đi dây. Chưa in hoặc đo thực tế.
+
+### V4 · Creality SparkX i7 một màu · PETG Basic
+
+[Một dự án 3MF, 11 bàn](../mechanical/cad/arm-3r-v4/print/Flex4-SparkX-i7-PETG-Basic.3mf). Bàn 01–09 dùng chung 50 chi tiết. Bản TT hai DRV8833 dùng thêm 10, tổng 58. Bản NEMA 17 dùng thêm 11 thay cho 10, tổng 59. Không in cả 11 bàn nếu chỉ làm một tay. Chỉ gồm chi tiết cơ khí và giá đỡ in, không gồm hình bao mạch, dây, động cơ hay vít.
+
+SolidCraft MCP inspect_design và file.export_stl xuất 22 mẫu với chord 0,025 mm. Một số mặt đạt giới hạn điểm nhưng vẫn đạt yêu cầu góc 25°. Đóng gói theo cấu trúc dự án 3MF joint-01. Kiểm tra ZIP/XML bằng Python sau áp dụng transform cho 67 bản đặt trên bàn, thể tích dương, mỗi cạnh có hai hướng đối nhau, min Z = 0, lề tối thiểu 7 mm, cách nhau theo hộp bao ít nhất 8 mm. Đối chiếu số lượng từng loại khớp cả hai bản CAD. Creality Print 7.3 đã mở ở Prepare đúng 11 bàn. Dùng preset có sẵn SPARKX i7 0.4 nozzle, 0,20 mm Standard, một filament Generic PETG vì chưa có PETG Basic riêng cho máy này. Tệp đặt support tự động cho Stand, Turret4, Forearm và các gá Edge. Chưa slice hoặc gửi in. Cần kiểm tra nhãn cuộn, support và đường chạy sau khi slice, thử độ khít trước khi sản xuất đủ bộ.

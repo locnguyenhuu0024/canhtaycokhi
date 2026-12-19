@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAM-R01 · Đi dây V2</title>
+<style>*{box-sizing:border-box}body{background:#eef3f5;color:#152f41;margin:0 auto;max-width:1150px;padding:24px;font:16px/1.45 Arial,sans-serif}h1{font-size:28px;margin:6px 0}small{color:#167272;letter-spacing:2px;font-weight:bold}section,aside{background:white;border-radius:16px;padding:20px;margin-top:16px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;border:1px solid #a6bac2;border-radius:20px;padding:6px 16px;background:white;cursor:pointer}button.on{background:#173d50;color:white}svg{display:block;width:100%;height:auto}text{font:600 13px Arial;fill:#18364a;text-anchor:middle}.link{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.link:hover{stroke-width:6}strong{color:#076d6d}aside{background:#fff5dc}a{color:#006768}p{margin:7px 0}#legend{font-weight:bold}.sub{font-size:13px} @media(max-width:640px){body{padding:10px}section{padding:10px}.scroll{overflow-x:auto}svg{min-width:805px}}@media print{body{padding:0}button{display:none}section{padding:8px}}</style>
+<small>RAM-R01 &nbsp; / &nbsp; TT48 &nbsp; + &nbsp; HS2459V</small>
+<h1>Đấu dây ba khớp robot</h1>
+<p>Chọn một nhóm để lần theo từng cặp dây. Đây là sơ đồ chức năng, vị trí chân được sắp lại cho dễ đọc.</p>
+<nav id="nav"></nav>
+<section><div class="scroll"><svg id="diagram" viewBox="0 0 1020 590" xmlns="http://www.w3.org/2000/svg"></svg></div><p id="legend"></p></section>
+<aside><b>Trước khi cấp nguồn</b> &nbsp; Đối chiếu tên chân in trên bo. Hshop có chân STBY. Đường 3V3 bên dưới giả định STBY nối trực tiếp đến nSLEEP tác động mức thấp của IC. Kiểm tra mạch kéo và điện áp chân này trước khi nối với NodeMCU. Không đưa 5 V vào GPIO hoặc 3V3. Giữ D8 ở mức thấp lúc khởi động.</aside>
+<section><strong>Nguồn và chống nhiễu</strong><p>USB 5 V riêng cho NodeMCU. Nguồn motor 5 V / 5 A dự kiến qua cầu chì và công tắc DC. Chỉ nối chung GND. Mỗi bo dùng một tụ 470 µF / 16 V, cực dương vào VM, âm vào GND. Thêm 100 nF ngang hai cực từng motor khi lắp thực tế.</p><p>Để trống NC và B01/B02 của bo 2. Kéo BIN1 và BIN2 bo 2 xuống GND. Thử từng motor rời trước, đỡ cơ khí hai tay và xác minh dòng kẹt, nhiệt độ, giới hạn góc trước khi chạy tải.</p><p class="sub"><a href="https://hshop.vn/mach-dieu-khien-dong-co-drv8833-dc-motor-driver">Bo Hshop</a> · <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf">IC DRV8833</a> · <a href="V2-Wiring.sc">SolidCraft</a> · <a href="V2-Wiring.step">STEP</a></p></section>
+<script>
+const svg=document.getElementById("diagram"),nav=document.getElementById("nav")
+const info=["Ba cặp điều khiển 3,3 V và ba cặp đầu ra độc lập. Dây cắt nhau không tạo mối nối.","D1 và D2 → bo 1, cầu A → đế xoay.","D5 và D6 → bo 1, cầu B → vai.","D7 và D8 → bo 2, cầu A → khuỷu.","Đỏ cấp VM, đen nối GND, xanh lá là STBY dự kiến. Hai nguồn không nối chung cực dương."]
+function show(g){document.querySelectorAll("[data-g]").forEach(x=>x.style.opacity=(!g||+x.dataset.g===g)?1:.08);document.getElementById("legend").textContent=info[g];[...nav.children].forEach((b,i)=>b.className=g===i?"on":"")}
+;["Tất cả","Đế xoay","Vai","Khuỷu","Nguồn và STBY"].forEach((s,i)=>{let b=document.createElement("button");b.textContent=s;b.onclick=()=>show(i);nav.append(b)})
+let out=""
+function box(x,y,w,h,c="#e4eff2"){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="11" fill="'+c+'"/>'}
+function label(x,y,s,c="#18364a"){out+='<text x="'+x+'" y="'+y+'" style="fill:'+c+'">'+s+'</text>'}
+function line(g,d,c){out+='<g data-g="'+g+'"><path d="'+d+'" class="link" style="stroke:white;stroke-width:6"/><path class="link" d="'+d+'" stroke="'+c+'"/></g>'}
+box(24,62,195,351,"#d8e7f6");label(121,89,"NodeMCU ESP8266");box(40,128,50,145,"#18364a");label(65,206,"ESP","#fff");label(120,36,"USB 5 V riêng");line(4,"M120 43 V62","#2985bb")
+for(let j=0;j<2;j++){let y=35+235*j;box(438,y,239,209,"#d6eee6");label(557,y+25,"DRV8833   #"+(j+1));label(485,y+187,"STBY");label(569,y+187,"GND");label(645,y+187,"VM");for(let i=0;i<4;i++){label(480,y+55+i*30,["AIN1","AIN2","BIN1","BIN2"][i]);label(636,y+55+i*30,["A01","A02","B01","B02"][i])}}
+let pins=["D1  /  GPIO5","D2  /  GPIO4","D5  /  GPIO14","D6  /  GPIO12","D7  /  GPIO13","D8  /  GPIO15"]
+for(let i=0;i<6;i++){let y=130+i*37,t=i<4?85+i*30:320+(i-4)*30,g=1+Math.floor(i/2),c=["#2877e7","#00a796","#ed791f","#9853ca","#2877e7","#00a796"][i]
+label(158,y+5,pins[i]);line(g,"M219 "+y+" C318 "+y+" 331 "+t+" 438 "+t,c)
+if(!(i%2)){box(831,t-13,166,56,"#ffe5a0");label(914,t+19,["ĐẾ XOAY","VAI","KHUỶU"][g-1])}
+line(g,"M677 "+t+" H831",i%2?"#879698":["#f47c22","#9853ca","#00a796"][g-1])}
+label(174,364,"3V3");label(174,394,"GND")
+line(4,"M219 359 H346 V217 H438 M346 359 V452 H438","#2e8b4c")
+line(4,"M219 389 H308 V547 H782 M569 244 V255 H782 V547 M569 479 V490 H782","#1b2c3f")
+line(4,"M645 244 V264 H752 V520 H292 M645 479 V497 H752","#db3434")
+box(22,485,270,82,"#ffeae5");label(155,509,"5 V DC  •  5 A dự kiến");label(156,532,"(+) Cầu chì 5 A → Công tắc");label(155,555,"(−) GND chung");line(4,"M292 547 H308","#1b2c3f")
+label(909,403,"B01 / B02 để trống");label(903,433,"BIN1 / BIN2 → GND");label(901,475,"NC để trống cả hai bo")
+svg.innerHTML=out;show(0)
+</script></html>

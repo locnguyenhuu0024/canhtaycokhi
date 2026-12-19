@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAM-R01 V2 · Đấu dây TT48</title>
+<style>*{box-sizing:border-box}body{margin:30px auto;padding:0 15px;max-width:930px;color:#183142;font:16px/1.48 Arial,sans-serif}small,b{color:#126467}small{font-weight:bold;letter-spacing:2px}h1{margin:5px 0;font-size:29px}h2{font-size:19px;margin:20px 0 8px}p{margin:7px 0}svg{width:100%;font:15px Arial}rect{fill:#edf4f5;stroke:#94b2b5}text{fill:#163746;text-anchor:middle}path{stroke-width:3;fill:none}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #c5d4d7}th{background:#173749;color:white}aside{padding:12px 15px;background:#fff1d5;border-left:5px solid #de8b14;margin:14px 0}a{color:#126467}footer{font-size:13px;margin-top:16px} @media print{@page{size:A4;margin:12mm}body{margin:0;font-size:14px}*{print-color-adjust:exact}}@media(max-width:600px){table{font-size:12px}td,th{padding:5px 2px}body{padding:0 8px}}</style>
+<small>RAM-R01 / V2 &nbsp; • &nbsp; THỬ TRÊN BÀN</small>
+<h1>Ba động cơ TT48 và một NodeMCU ESP8266</h1>
+<p>Hai module DRV8833 theo chân Pololu #2130. Đọc tên chân in trên bo, vị trí chân có thể khác hình.</p>
+<h2>01 &nbsp; Hai nguồn riêng, chung GND</h2>
+<svg viewBox="0 0 860 233" role="img" aria-label="Cấp USB cho NodeMCU. Nguồn động cơ qua cầu chì và công tắc chia song song đến VIN. Các GND nối chung.">
+<rect x="3" y="9" width="146" height="70" rx="9"/><text x="76" y="37">Adapter DC</text><text x="76" y="59">5 V · 5 A</text>
+<rect x="190" y="9" width="134" height="44" rx="6"/><text x="257" y="36">Cầu chì 5 A</text>
+<rect x="355" y="9" width="154" height="44" rx="6"/><text x="432" y="36">Ngắt nguồn DC</text>
+<rect x="594" y="9" width="250" height="70" rx="8"/><rect x="594" y="111" width="260" height="70" rx="8"/>
+<rect x="3" y="113" width="146" height="55" rx="6"/><text x="76" y="145">USB 5 V · 1 A</text>
+<rect x="226" y="107" width="207" height="74" rx="8"/><text x="329" y="136">NodeMCU</text><text x="329" y="158">ESP8266</text>
+<path stroke="#be3a24" d="M149 31H190 M324 31H355 M509 31H594 M550 31V133H594"/><circle cx="550" cy="31" r="4" fill="#be3a24"/>
+<path stroke="#1b8193" d="M149 141H226"/>
+<path stroke="#233748" d="M76 79V92H173V209H812V181 M330 181V209 M812 79V94H858V209H812" />
+<circle cx="330" cy="209" r="4" fill="#233748"/>
+<text x="530" y="226">GND chung · âm nguồn động cơ</text>
+<g font-weight="bold"><text x="617" y="36">VIN</text><text x="617" y="138">VIN</text><text x="732" y="37">DRV8833 #1</text><text x="732" y="139">DRV8833 #2</text></g>
+<text x="812" y="70">GND</text><text x="812" y="172">GND</text><text x="165" y="23">+</text><text x="62" y="74">−</text>
+</svg>
+<p><b>Đấu GND riêng từng bo về cực âm nguồn motor.</b> Mỗi driver thêm tụ hóa 470 µF / 16 V sát VIN (+) và GND (−). Không nối hai đường +5 V với nhau. Không cấp điện motor qua NodeMCU.</p>
+<h2>02 &nbsp; Tín hiệu 3,3 V và dây động cơ</h2>
+<table><thead><tr><th>Khớp</th><th>Driver</th><th>Chân thứ nhất</th><th>Chân thứ hai</th><th>Hai cực motor</th></tr></thead><tbody><tr><td>Đế xoay</td><td>#1</td><td>D1 · GPIO5 → AIN1</td><td>D2 · GPIO4 → AIN2</td><td>AOUT1 và AOUT2</td></tr><tr><td>Vai</td><td>#1</td><td>D5 · GPIO14 → BIN1</td><td>D6 · GPIO12 → BIN2</td><td>BOUT1 và BOUT2</td></tr><tr><td>Khuỷu</td><td>#2</td><td>D7 · GPIO13 → AIN1</td><td>D8 · GPIO15 → AIN2</td><td>AOUT1 và AOUT2</td></tr></tbody></table>
+<p>Gắn một tụ gốm 100 nF (104) ngang hai cực mỗi motor. Kênh B bo #2 để trống đầu ra, nối BIN1 và BIN2 xuống GND. SLP trên Pololu #2130 đã kéo lên. VMM và FLT để trống. Giữ D8 thấp khi khởi động, không kéo lên 3V3.</p>
+<aside><strong>Thử từng motor rời.</strong> Ngắt nguồn khi đấu dây. Khởi động ESP với sáu chân đầu ra LOW rồi mới đóng nguồn motor. Thử PWM thấp trong thời gian ngắn trên một chân, chân kia LOW. Về LOW cả hai và chờ dừng trước khi đổi chiều. Dừng ngay nếu kẹt hoặc nóng nhanh. Đỡ vai và khuỷu bằng cơ khí trước khi ngắt điện.</aside>
+<p>5 V / 5 A là dự toán thử ba kênh. Pololu công bố 1,2 A liên tục và 2 A đỉnh mỗi kênh. Cần xác nhận dòng khởi động, kẹt trục và nhiệt độ trước khi chạy tải. Cầu chì đường nguồn không bảo vệ từng motor. Chưa có phản hồi góc, giới hạn hành trình hay giữ tải.</p>
+<footer>Đối chiếu <a href="https://www.pololu.com/product/2130">Pololu #2130</a> · <a href="https://raw.githubusercontent.com/esp8266/Arduino/master/variants/nodemcu/pins_arduino.h">NodeMCU</a> · <a href="https://nshopvn.com/product/dong-co-dc-giam-toc-vang-2-truc-148/">TT48 Nshop</a> · <a href="https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html">ESP8266</a></footer></html>
